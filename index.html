@@ -206,7 +206,85 @@
   /* reveal animation */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.in{opacity:1;transform:none;}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* ---------- ambient hero motion ---------- */
+  .hero-blob{animation:blobFloat 7.5s ease-in-out infinite;will-change:transform;}
+  .blob::before{animation:blobMorph 22s ease-in-out infinite;will-change:transform,border-radius;}
+  .blob::after{animation:dotDrift 7s linear infinite;}
+  @keyframes blobFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+  @keyframes blobMorph{
+    0%{border-radius:48% 52% 56% 44%/54% 46% 54% 46%;transform:rotate(0deg) scale(1);}
+    33%{border-radius:60% 40% 44% 56%/46% 58% 42% 54%;transform:rotate(4deg) scale(1.035);}
+    66%{border-radius:42% 58% 60% 40%/58% 44% 56% 42%;transform:rotate(-3deg) scale(.985);}
+    100%{border-radius:48% 52% 56% 44%/54% 46% 54% 46%;transform:rotate(0deg) scale(1);}
+  }
+  @keyframes dotDrift{0%{background-position:0 0;}100%{background-position:16px 16px;}}
+  .hero h1 .grad{background-size:220% 100%;animation:shimmer 9s ease-in-out infinite;}
+  @keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  /* ---------- figure draw-on animations (trigger on scroll-in) ---------- */
+  @keyframes drawLine{to{stroke-dashoffset:0;}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.4);}60%{opacity:1;transform:scale(1.08);}100%{opacity:1;transform:scale(1);}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  /* Fig 2 — surge curve */
+  .f2-line{stroke-dasharray:1700;stroke-dashoffset:1700;}
+  .figure.in .f2-line{animation:drawLine 2s ease forwards;}
+  .f2-fill{opacity:0;}
+  .figure.in .f2-fill{animation:fadeIn 1s ease 1s forwards;}
+  .f2-phase{opacity:0;}
+  .figure.in .f2-phase{animation:fadeIn .7s ease forwards;}
+  .figure.in .f2-phase.d1{animation-delay:.6s;}
+  .figure.in .f2-phase.d2{animation-delay:1s;}
+  .figure.in .f2-phase.d3{animation-delay:1.4s;}
+  .f2-mark{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center;}
+  .figure.in .f2-mark{animation:popIn .7s cubic-bezier(.2,1.5,.4,1) 1.7s forwards;}
+
+  /* Fig 3 — scatter bubbles */
+  .f3-pt{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;}
+  .figure.in .f3-pt{animation:popIn .6s cubic-bezier(.2,1.5,.4,1) forwards;}
+  .figure.in .f3-pt:nth-of-type(1){animation-delay:.25s;}
+  .figure.in .f3-pt:nth-of-type(2){animation-delay:.4s;}
+  .figure.in .f3-pt:nth-of-type(3){animation-delay:.55s;}
+  .figure.in .f3-pt:nth-of-type(4){animation-delay:.7s;}
+  .figure.in .f3-pt:nth-of-type(5){animation-delay:.85s;}
+  .f3-pt circle{transition:filter .25s ease;}
+  .f3-pt:hover circle{filter:brightness(1.12) drop-shadow(0 5px 12px rgba(178,60,196,.45));}
+
+  /* Fig 4 — handover waves */
+  .f4-w1,.f4-w2{stroke-dasharray:1300;stroke-dashoffset:1300;}
+  .figure.in .f4-w1{animation:drawLine 1.8s ease .2s forwards;}
+  .figure.in .f4-w2{animation:drawLine 1.8s ease 1s forwards;}
+  .f4-lab{opacity:0;}
+  .figure.in .f4-lab{animation:riseIn .7s ease forwards;}
+  .figure.in .f4-lab.lw1{animation-delay:1.1s;}
+  .figure.in .f4-lab.lw2{animation-delay:1.9s;}
+
+  /* Fig 1 — graveyard stagger */
+  .figure.in .grave .cell{animation:riseIn .55s ease both;}
+  .figure.in .grave .cell:nth-child(1){animation-delay:.05s;}
+  .figure.in .grave .cell:nth-child(2){animation-delay:.15s;}
+  .figure.in .grave .cell:nth-child(3){animation-delay:.25s;}
+  .figure.in .grave .cell:nth-child(4){animation-delay:.35s;}
+
+  /* ---------- hover interactivity ---------- */
+  .card{transition:transform .28s ease,box-shadow .28s ease;}
+  .card:hover{transform:translateY(-5px);box-shadow:0 20px 44px -20px rgba(74,58,255,.28);}
+  .grave .cell{transition:background .25s ease;}
+  .grave .cell:hover{background:#fbfbff;}
+  .layer{transition:transform .22s ease,box-shadow .22s ease;}
+  .layer:hover{transform:translateX(5px);box-shadow:0 12px 26px -18px rgba(0,0,0,.22);}
+  .pill{transition:transform .2s ease,box-shadow .2s ease;}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(0,0,0,.2);}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+    .hero-blob,.blob::before,.blob::after,.hero h1 .grad{animation:none !important;}
+    .f2-line,.f4-w1,.f4-w2{stroke-dashoffset:0 !important;}
+    .f2-fill,.f2-phase,.f2-mark,.f3-pt,.f4-lab,.grave .cell{opacity:1 !important;transform:none !important;animation:none !important;}
+  }
 
   @media(max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:30px;}
@@ -337,25 +415,31 @@
         <text x="800" y="400" class="mono" font-size="12" fill="#9aa0a6">2046</text>
         <text x="905" y="400" class="mono" font-size="12" fill="#9aa0a6">2060</text>
         <!-- the S curve -->
-        <path d="M60,360 C170,355 220,300 300,250 C360,212 380,150 470,120 C560,92 640,80 740,72 C820,66 880,62 940,60"
+        <path class="f2-line" d="M60,360 C170,355 220,300 300,250 C360,212 380,150 470,120 C560,92 640,80 740,72 C820,66 880,62 940,60"
               fill="none" stroke="url(#surge)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M60,360 C170,355 220,300 300,250 C360,212 380,150 470,120 C560,92 640,80 740,72 C820,66 880,62 940,60 L940,370 L60,370 Z"
+        <path class="f2-fill" d="M60,360 C170,355 220,300 300,250 C360,212 380,150 470,120 C560,92 640,80 740,72 C820,66 880,62 940,60 L940,370 L60,370 Z"
               fill="url(#fade)"/>
         <!-- phase labels -->
-        <text x="120" y="335" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Installation</text>
-        <text x="120" y="354" class="mono" font-size="11" fill="#9aa0a6">frenzy &amp; capital build-out</text>
-        <text x="500" y="170" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Deployment</text>
-        <text x="500" y="189" class="mono" font-size="11" fill="#9aa0a6">the agentic golden age</text>
-        <text x="770" y="110" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Maturity</text>
-        <text x="770" y="129" class="mono" font-size="11" fill="#9aa0a6">commoditised &amp; ambient</text>
+        <g class="f2-phase d1">
+          <text x="120" y="335" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Installation</text>
+          <text x="120" y="354" class="mono" font-size="11" fill="#9aa0a6">frenzy &amp; capital build-out</text>
+        </g>
+        <g class="f2-phase d2">
+          <text x="500" y="170" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Deployment</text>
+          <text x="500" y="189" class="mono" font-size="11" fill="#9aa0a6">the agentic golden age</text>
+        </g>
+        <g class="f2-phase d3">
+          <text x="770" y="110" font-family="Outfit" font-size="15" font-weight="600" fill="#5f6368">Maturity</text>
+          <text x="770" y="129" class="mono" font-size="11" fill="#9aa0a6">commoditised &amp; ambient</text>
+        </g>
         <!-- turning point marker -->
-        <line x1="300" y1="250" x2="300" y2="120" stroke="#e8488b" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <circle cx="300" cy="250" r="8" fill="#fff" stroke="#e8488b" stroke-width="3"/>
-        <g>
+        <g class="f2-mark">
+          <line x1="300" y1="250" x2="300" y2="120" stroke="#e8488b" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="300" cy="250" r="8" fill="#fff" stroke="#e8488b" stroke-width="3"/>
           <rect x="226" y="86" width="150" height="30" rx="15" fill="#e8488b"/>
           <text x="301" y="106" text-anchor="middle" font-family="Outfit" font-size="13" font-weight="600" fill="#fff">We are here · 2026</text>
+          <text x="246" y="138" font-family="Outfit" font-size="13" font-weight="600" fill="#b23cc4">Turning point</text>
         </g>
-        <text x="246" y="138" font-family="Outfit" font-size="13" font-weight="600" fill="#b23cc4">Turning point</text>
       </svg>
       <div class="cap"><b>Reading the curve:</b> the turning point is when the bubble's excess capital is purged and the technology finally diffuses into the real economy. Incumbents who confuse installation dominance with deployment dominance are most exposed precisely here.</div>
     </div>
@@ -457,23 +541,31 @@
         <text x="510" y="510" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="600" fill="#5f6368">Disruption exposure  &#8594;</text>
         <text x="48" y="260" text-anchor="middle" font-family="Outfit" font-size="14" font-weight="600" fill="#5f6368" transform="rotate(-90 48 260)">Difficulty of escape  &#8594;</text>
         <!-- bubbles: white number inside, label below -->
-        <g font-family="Outfit" font-weight="600">
+        <g class="f3-pt" font-family="Outfit" font-weight="600">
           <!-- 1 Frontier lab -->
           <circle cx="380" cy="330" r="26" fill="url(#bub)" opacity="0.93"/>
           <text x="380" y="337" text-anchor="middle" font-size="15" fill="#fff">1</text>
           <text x="380" y="382" text-anchor="middle" font-size="13" fill="#5f6368">Frontier lab</text>
+        </g>
+        <g class="f3-pt" font-family="Outfit" font-weight="600">
           <!-- 4 Seat-priced SaaS -->
           <circle cx="475" cy="395" r="24" fill="url(#bub)" opacity="0.93"/>
           <text x="475" y="402" text-anchor="middle" font-size="15" fill="#fff">4</text>
           <text x="475" y="445" text-anchor="middle" font-size="13" fill="#5f6368">Seat-priced SaaS</text>
+        </g>
+        <g class="f3-pt" font-family="Outfit" font-weight="600">
           <!-- 3 Silicon monopolist -->
           <circle cx="545" cy="255" r="27" fill="url(#bub)" opacity="0.93"/>
           <text x="545" y="262" text-anchor="middle" font-size="15" fill="#fff">3</text>
           <text x="545" y="308" text-anchor="middle" font-size="13" fill="#5f6368">Silicon monopolist</text>
+        </g>
+        <g class="f3-pt" font-family="Outfit" font-weight="600">
           <!-- 2 Ad incumbent -->
           <circle cx="710" cy="175" r="29" fill="url(#bub)" opacity="0.93"/>
           <text x="710" y="182" text-anchor="middle" font-size="15" fill="#fff">2</text>
           <text x="710" y="230" text-anchor="middle" font-size="13" fill="#5f6368">Ad incumbent</text>
+        </g>
+        <g class="f3-pt" font-family="Outfit" font-weight="600">
           <!-- 5 Device gatekeeper -->
           <circle cx="845" cy="135" r="29" fill="url(#bub)" opacity="0.93"/>
           <text x="845" y="142" text-anchor="middle" font-size="15" fill="#fff">5</text>
@@ -507,13 +599,17 @@
         </defs>
         <line x1="50" y1="240" x2="930" y2="240" stroke="#e7e9ee" stroke-width="1.5"/>
         <!-- wave 1: AI -->
-        <path d="M50,240 C200,235 240,120 380,110 C520,100 560,180 700,210 C800,230 870,236 930,238" fill="none" stroke="url(#w1)" stroke-width="3.5"/>
-        <text x="330" y="95" font-family="Outfit" font-size="15" font-weight="600" fill="#b23cc4">The AI wave</text>
-        <text x="330" y="114" class="mono" font-size="11" fill="#9aa0a6">cresting · 2030s</text>
+        <path class="f4-w1" d="M50,240 C200,235 240,120 380,110 C520,100 560,180 700,210 C800,230 870,236 930,238" fill="none" stroke="url(#w1)" stroke-width="3.5"/>
+        <g class="f4-lab lw1">
+          <text x="330" y="95" font-family="Outfit" font-size="15" font-weight="600" fill="#b23cc4">The AI wave</text>
+          <text x="330" y="114" class="mono" font-size="11" fill="#9aa0a6">cresting · 2030s</text>
+        </g>
         <!-- wave 2: bio-energy -->
-        <path d="M460,240 C620,236 660,150 790,120 C860,104 905,96 930,92" fill="none" stroke="url(#w2)" stroke-width="3.5" stroke-dasharray="2 0"/>
-        <text x="690" y="86" font-family="Outfit" font-size="15" font-weight="600" fill="#2f7bff">Programmable biology</text>
-        <text x="690" y="105" class="mono" font-size="11" fill="#9aa0a6">rising · 2040–2060</text>
+        <path class="f4-w2" d="M460,240 C620,236 660,150 790,120 C860,104 905,96 930,92" fill="none" stroke="url(#w2)" stroke-width="3.5"/>
+        <g class="f4-lab lw2">
+          <text x="690" y="86" font-family="Outfit" font-size="15" font-weight="600" fill="#2f7bff">Programmable biology</text>
+          <text x="690" y="105" class="mono" font-size="11" fill="#9aa0a6">rising · 2040–2060</text>
+        </g>
         <!-- year ticks -->
         <g class="mono" font-size="12" fill="#9aa0a6">
           <text x="44" y="265">2026</text>
